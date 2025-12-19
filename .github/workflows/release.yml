@@ -103,16 +103,16 @@ jobs:
               data: fs.readFileSync('${{ env.WASM_FILE }}'),
             });
 
-      - name: Publish Release
-        uses: actions/github-script@v7
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            await github.rest.repos.updateRelease({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              release_id: '${{ steps.release.outputs.release_id }}',
-              draft: false,
-              make_latest: 'true',
-            });
+      # - name: Publish Release
+      #   uses: actions/github-script@v7
+      #   with:
+      #     github-token: ${{ secrets.GITHUB_TOKEN }}
+      #     script: |
+      #       await github.rest.repos.updateRelease({
+      #         owner: context.repo.owner,
+      #         repo: context.repo.repo,
+      #         release_id: '${{ steps.release.outputs.release_id }}',
+      #         draft: false,
+      #         make_latest: 'true',
+      #       });
 
