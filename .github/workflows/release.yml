@@ -49,10 +49,8 @@ jobs:
         working-directory: contracts
         run: |
           stellar contract build \
+            --optimize \
             --meta source_repo=github:${{ github.repository }}
-
-          stellar contract optimize --wasm target/wasm32v1-none/release/web_auth_verify.wasm
-          cp target/wasm32v1-none/release/web_auth_verify.optimized.wasm target/wasm32v1-none/release/web_auth_verify.wasm
 
       # 6️⃣ Upload the WASM file to the artifacts.
       - name: Upload to Artifacts
@@ -115,4 +113,3 @@ jobs:
       #         draft: false,
       #         make_latest: 'true',
       #       });
-
